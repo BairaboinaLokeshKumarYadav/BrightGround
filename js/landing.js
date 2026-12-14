@@ -13,13 +13,47 @@ function initSceneToggle() {
   });
 }
 
+function initStickyHeader() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
+
+function initHeroParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const scene = document.querySelector(".hero-art");
+  if (!scene) return;
+
+  let frame = 0;
+  const updateParallax = () => {
+    frame = 0;
+    const bounds = scene.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1,
+      (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)
+    ));
+    const offset = (progress - 0.5) * 16;
+    scene.style.setProperty("--hero-parallax-offset", `${offset.toFixed(1)}px`);
+  };
+  const scheduleUpdate = () => {
+    if (!frame) frame = window.requestAnimationFrame(updateParallax);
+  };
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  scheduleUpdate();
+}
+
 function initScrollReveal() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("IntersectionObserver" in window)) return;
 
   const revealItems = document.querySelectorAll([
     ".hero-copy > *",
-    ".hero-art > *",
+    ".hero-art > *:not(.hero-photo)",
     ".status-strip > *",
     ".section > .section-heading",
     ".report-intro > *",
@@ -54,5 +88,7 @@ function initScrollReveal() {
 
 export function initLanding() {
   initSceneToggle();
+  initStickyHeader();
+  initHeroParallax();
   initScrollReveal();
 }

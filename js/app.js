@@ -1,6 +1,6 @@
 import { config } from "./config.js";
 import { loadTickets } from "./api.js";
-import { initParkStatus } from "./map.js";
+import { initParkStatus, renderReportMap } from "./map.js";
 import { initLanding } from "./landing.js";
 import "./report.js";
 
@@ -30,7 +30,17 @@ function ticketStatusClass(status) {
   return String(status).toLowerCase().replaceAll(" ", "-");
 }
 
+function hasPublicCoordinates(ticket) {
+  if (ticket.latitude === null || ticket.latitude === undefined ||
+      ticket.longitude === null || ticket.longitude === undefined) return false;
+  const latitude = Number(ticket.latitude);
+  const longitude = Number(ticket.longitude);
+  return Number.isFinite(latitude) && Number.isFinite(longitude) &&
+    latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
+}
+
 function renderTickets(tickets) {
+  renderReportMap(tickets);
   const list = document.querySelector("#ticket-list");
   const visibleTickets = [...tickets].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   const fixed = visibleTickets.filter((ticket) => ["Fixed", "Resident Confirmed"].includes(ticket.status)).length;
@@ -42,8 +52,7 @@ function renderTickets(tickets) {
     return;
   }
   list.innerHTML = visibleTickets.map((ticket) => {
-    const location = ticket.zone || (ticket.latitude && ticket.longitude
-      ? `${ticket.latitude}, ${ticket.longitude}` : "Location not provided");
+    const location = ticket.zone || (hasPublicCoordinates(ticket) ? "Pinned on public map" : "No public pin");
     return `<tr>
       <td>${escapeHtml(ticket.type)}<span class="ticket-subtitle">Community report</span></td>
       <td>${escapeHtml(location)}</td>
@@ -65,14 +74,13 @@ function updateClock() {
 }
 
 function downloadCsv(tickets) {
-  const rows = [["Type", "Zone or coordinates", "Reported", "Status", "Note"]];
+  const rows = [["Type", "Public map coordinates", "Reported", "Status"]];
   for (const ticket of tickets) {
     rows.push([
       ticket.type,
-      ticket.zone || [ticket.latitude, ticket.longitude].filter(Boolean).join(", "),
+      hasPublicCoordinates(ticket) ? `${ticket.latitude}, ${ticket.longitude}` : "",
       ticket.createdAt,
-      ticket.status,
-      ticket.note || ""
+      ticket.status
     ]);
   }
   const csv = rows.map((row) => row.map((field) => {
@@ -92,25 +100,11 @@ async function start() {
   initLanding();
   window.setInterval(updateClock, 30000);
 
-  const navToggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector("#primary-nav");
-  navToggle.addEventListener("click", () => {
-    const expanded = navToggle.getAttribute("aria-expanded") === "true";
-    navToggle.setAttribute("aria-expanded", String(!expanded));
-    nav.classList.toggle("open", !expanded);
-  });
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      nav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-
   initParkStatus();
   const [ticketResult] = await Promise.allSettled([loadTickets(config.reportsApiUrl)]);
   if (ticketResult.status === "fulfilled") {
     renderTickets(ticketResult.value.tickets);
-    document.querySelector("#ticket-message").textContent = "Public reports omit exact locations and resident notes.";
+    document.querySelector("#ticket-message").textContent = "Only consented exact locations appear on the map; resident notes stay private.";
   } else {
     document.querySelector("#ticket-list").innerHTML = `<tr><td colspan="4" class="empty-state">${escapeHtml(ticketResult.reason.message)}</td></tr>`;
     document.querySelector("#ticket-message").textContent = "Reports could not be loaded. Please try again later.";
@@ -120,7 +114,7 @@ async function start() {
     try {
       const updated = await loadTickets(config.reportsApiUrl);
       renderTickets(updated.tickets);
-      document.querySelector("#ticket-message").textContent = "Public reports omit exact locations and resident notes.";
+      document.querySelector("#ticket-message").textContent = "Only consented exact locations appear on the map; resident notes stay private.";
     } catch (error) {
       document.querySelector("#ticket-message").textContent = error.message;
     }

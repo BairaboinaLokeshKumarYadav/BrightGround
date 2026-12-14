@@ -2,7 +2,7 @@ import { errorResponse, json } from "./http.js";
 
 const SESSION_COOKIE = "__Host-after-sunset-session";
 const SESSION_HOURS = 8;
-const PASSWORD_ITERATIONS = 210_000;
+const PASSWORD_ITERATIONS = 100_000;
 
 function bytesToHex(bytes) {
   return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");

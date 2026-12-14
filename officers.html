@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a24">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Private officer workspace for reviewing and resolving community lighting reports.">
+    <title>Officer portal | After Sunset</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/officers.css">
+    <link rel="stylesheet" href="./css/redesign.css">
+    <script type="module" src="./js/officers.js"></script>
+  </head>
+  <body class="officer-body">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/><path d="m19 14 .6 1.4 1.4.6-1.4.6L19 18l-.6-1.4L17 16l1.4-.6L19 14Z"/></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+      <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6.5L20 12M4 12l2.5 5.5A7 7 0 0 0 18.4 15"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    </svg>
+    <header class="officer-header">
+      <a class="brand" href="./" aria-label="After Sunset home"><span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand"><use href="#icon-sparkle"/></svg></span><span>After<span class="brand-accent">sunset</span></span></a>
+      <a class="officer-back-link" href="./">Back to public site <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+    </header>
+    <main class="officer-main">
+      <section id="auth-view" class="auth-view" aria-labelledby="auth-title">
+        <div class="auth-art" aria-hidden="true">
+          <div class="auth-moon"></div><div class="auth-hill"></div>
+          <span class="auth-spark spark-a"></span><span class="auth-spark spark-b"></span><span class="auth-spark spark-c"></span>
+          <div class="auth-art-copy"><span>COMMUNITY LIGHTING DESK</span><strong>Good evening<br>starts with<br>being seen.</strong></div>
+          <p>Private tools for the people working to keep shared spaces lit.</p>
+        </div>
+        <div class="auth-panel">
+          <a class="auth-mobile-brand" href="./"><span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand"><use href="#icon-sparkle"/></svg></span> After<span class="brand-accent">sunset</span></a>
+          <p class="eyebrow">OFFICER WORKSPACE</p>
+          <h1 id="auth-title">Welcome<br>back.</h1>
+          <p class="auth-intro">Sign in to review reports and keep the repair trail up to date.</p>
+          <form id="login-form" class="auth-form" hidden>
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" autocomplete="username" required maxlength="40">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+            <button class="button button-dark button-wide" type="submit">Sign in <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></button>
+            <p class="auth-message" id="login-message" role="status" aria-live="polite"></p>
+          </form>
+          <form id="setup-form" class="auth-form" hidden>
+            <div class="setup-notice"><strong>First-time setup</strong><span>Use the one-time setup token configured in Cloudflare to create the first administrator. This form closes after the first account is created.</span></div>
+            <label for="setup-token">One-time setup token</label>
+            <input id="setup-token" name="token" type="password" autocomplete="off" required>
+            <label for="setup-username">Administrator username</label>
+            <input id="setup-username" name="username" autocomplete="username" required minlength="3" maxlength="40">
+            <label for="setup-password">Password <span>12+ characters</span></label>
+            <input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
+            <button class="button button-dark button-wide" type="submit">Create admin account <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></button>
+            <p class="auth-message" id="setup-message" role="status" aria-live="polite"></p>
+          </form>
+          <p id="auth-unavailable" class="auth-message" role="status" hidden></p>
+          <p class="auth-privacy"><span aria-hidden="true"><svg class="icon"><use href="#icon-shield-check"/></svg></span> Report notes and precise locations are visible only to signed-in officers.</p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-top">
+          <div><p class="eyebrow">PRIVATE OFFICER WORKSPACE</p><h1>Reports desk<span class="heading-period">.</span></h1><p class="dashboard-subtitle">A clear view of what needs attention, and what has been resolved.</p></div>
+          <div class="dashboard-user"><span class="avatar" id="user-initial">O</span><span><strong id="user-name">Officer</strong><small id="user-role">OFFICER</small></span><button id="logout-button" class="button button-outline" type="button">Sign out</button></div>
+        </div>
+        <div class="dashboard-toolbar"><span><i class="live-dot"></i> Connected to the park reports database</span><button id="refresh-button" class="button button-outline" type="button">Refresh <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-refresh"/></svg></button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon reported-icon" aria-hidden="true"><svg class="icon"><use href="#icon-alert"/></svg></span><span class="metric-label">Needs attention</span><strong id="metric-open">—</strong><small>Reported and in progress</small></article>
+          <article class="metric-card"><span class="metric-icon verified-icon" aria-hidden="true"><svg class="icon"><use href="#icon-activity"/></svg></span><span class="metric-label">Verified / assigned</span><strong id="metric-progress">—</strong><small>Being followed up</small></article>
+          <article class="metric-card"><span class="metric-icon fixed-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check-circle"/></svg></span><span class="metric-label">Resolved</span><strong id="metric-fixed">—</strong><small>Fixed or resident confirmed</small></article>
+          <article class="metric-card"><span class="metric-icon all-icon" aria-hidden="true"><svg class="icon"><use href="#icon-clock"/></svg></span><span class="metric-label">All reports</span><strong id="metric-total">—</strong><small>Recorded in D1</small></article>
+        </div>
+        <section class="reports-card" aria-labelledby="reports-title">
+          <div class="reports-card-top"><div><p class="eyebrow">COMMUNITY REPORTS</p><h2 id="reports-title">On the ground</h2></div><label class="filter-label" for="status-filter">Filter by status<select id="status-filter"><option value="">All statuses</option><option>Reported</option><option>Verified</option><option>Assigned</option><option>Fixed</option><option>Resident Confirmed</option></select></label></div>
+          <div id="dashboard-error" class="dashboard-error" role="status" hidden></div>
+          <div class="officer-table-wrap"><table class="officer-table"><thead><tr><th>Report</th><th>Location</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="officer-report-list"><tr><td colspan="5" class="empty-state">Loading reports…</td></tr></tbody></table></div>
+          <p class="reports-footnote">Handle location and resident notes as confidential. No submitter identity is collected.</p>
+        </section>
+        <section id="officer-admin" class="admin-card" hidden>
+          <div class="admin-heading"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>Officer access</h2></div><p>Only administrators can add officer accounts. Share credentials securely and never reuse a personal password.</p></div>
+          <form id="create-user-form" class="create-user-form">
+            <div><label for="new-username">Username</label><input id="new-username" name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" autocomplete="off"></div>
+            <div><label for="new-password">Temporary password</label><input id="new-password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></div>
+            <div><label for="new-role">Access level</label><select id="new-role" name="role"><option value="officer">Officer</option><option value="admin">Administrator</option></select></div>
+            <button class="button button-dark" type="submit">Add account <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></button>
+          </form>
+          <p id="create-user-message" class="auth-message" role="status" aria-live="polite"></p>
+          <div id="officer-list" class="officer-list"></div>
+        </section>
+      </section>
+    </main>
+    <dialog id="report-dialog" class="report-dialog">
+      <form method="dialog" class="dialog-close-row"><button aria-label="Close report details"><svg class="icon"><use href="#icon-close"/></svg></button></form>
+      <p class="eyebrow">PRIVATE REPORT DETAILS</p><h2 id="dialog-title">Report</h2>
+      <p id="dialog-created" class="dialog-created"></p>
+      <div class="dialog-detail"><span>Location</span><strong id="dialog-location">Not provided</strong></div>
+      <div class="dialog-detail"><span>Resident note</span><p id="dialog-note">No note provided.</p></div>
+      <div class="dialog-detail"><span>Activity history</span><ol id="dialog-events" class="dialog-events"><li>Loading history…</li></ol></div>
+      <form id="status-form" class="status-form">
+        <label for="dialog-status">Update progress</label><select id="dialog-status"><option>Reported</option><option>Verified</option><option>Assigned</option><option>Fixed</option><option>Resident Confirmed</option></select>
+        <button class="button button-dark" type="submit">Save status</button>
+      </form>
+      <p id="dialog-message" class="auth-message" role="status" aria-live="polite"></p>
+    </dialog>
+    <div id="officer-toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -10,15 +10,9 @@ D1 stores each report's issue type, optional note, optional coordinates, status,
 
 Officer passwords are salted and hashed with PBKDF2-SHA-256. Sessions use random opaque tokens whose hashes are stored in D1, with an eight-hour `HttpOnly`, `Secure`, `SameSite=Strict` cookie. Login attempts are limited per username/network, and resident submissions are limited to 20 per network per hour. The limiter stores a keyed HMAC of the Cloudflare client address rather than the address itself; expired limiter rows are periodically cleaned up. Set a strong private `RATE_LIMIT_SECRET`. Administrators can disable accounts to immediately revoke their active sessions, but password recovery is not built in; provision a new account if a password is lost.
 
-## Create the D1 database
+## Apply the D1 schema
 
-Create the D1 database in the Cloudflare account connected to this Pages project, then copy its database UUID into `database_id` in `wrangler.toml` (replace the all-zero placeholder):
-
-```sh
-npx wrangler@4 d1 create after-sunset-db
-```
-
-Apply the initial schema to production after confirming the UUID and Cloudflare account:
+The `DB` binding in `wrangler.toml` points to the production database `after-sunset-db`. Confirm that this database exists in the same Cloudflare account as the Pages project before applying remote migrations:
 
 ```sh
 npx wrangler@4 d1 migrations apply after-sunset-db --remote
@@ -36,7 +30,7 @@ This repository is intended to deploy from the existing Git-connected Cloudflare
 - **D1 binding:** `DB` bound to `after-sunset-db` (also configured in `wrangler.toml`)
 - **Secrets:** `RATE_LIMIT_SECRET` and `SETUP_TOKEN`
 
-Generate separate random secrets, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, and add them under **Workers & Pages → after-sunset → Settings → Variables and Secrets** for the Production environment. Use a separate D1 database and secrets for Preview deployments; never connect preview builds to production reports. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. `wrangler.toml` contains a placeholder UUID until you replace it with the one returned by D1.
+Generate separate random secrets, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, and add them under **Workers & Pages → after-sunset → Settings → Variables and Secrets** for the Production environment. Use a separate D1 database and secrets for Preview deployments; never connect preview builds to production reports. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. The D1 database UUID in `wrangler.toml` is configuration, not a secret.
 
 Alternatively, deploy the Pages Functions and static files from the command line:
 

@@ -1,6 +1,6 @@
 # After Sunset
 
-A mobile-first community lighting site built with Cloudflare Pages Functions and D1. Residents can submit an issue without an account. Officers sign in at `/officers.html` to review private report details, update progress, and see an audit trail. The public tracker deliberately hides exact coordinates and resident notes.
+A mobile-first community lighting site built as a Cloudflare Worker with Static Assets and D1. Residents can submit an issue without an account. Officers sign in at `/officers.html` to review private report details, update progress, and see an audit trail. The public tracker deliberately hides exact coordinates and resident notes.
 
 The site does not include seeded reports, guessed park coordinates, lighting states, or simulated hardware readings. The map and verified lighting zones remain unconfigured until surveyed data is supplied. Solar monitoring is explicitly marked as disconnected until real hardware and a trusted feed are available. Resident-submitted reports are persisted in D1.
 
@@ -12,42 +12,36 @@ Officer passwords are salted and hashed with PBKDF2-SHA-256. Sessions use random
 
 ## Apply the D1 schema
 
-The `DB` binding in `wrangler.toml` points to the production database `brightground`. Confirm that this database exists in the same Cloudflare account as the Pages project before applying remote migrations:
+The `DB` binding in `wrangler.toml` points to the production database `brightground`. Confirm that this database exists in the same Cloudflare account as the Worker before applying remote migrations:
 
 ```sh
-npx wrangler@4 d1 migrations apply brightground --remote
+npm run db:migrate:remote
 ```
 
 The migration creates reports, report status history, officer accounts, sessions, and short-lived rate-limit tables.
 
-## Configure and deploy Cloudflare Pages
+## Configure and deploy the Cloudflare Worker
 
-This repository is intended to deploy from the existing Git-connected Cloudflare Pages project. Configure its production environment with:
+This repository deploys as the `brightground` Worker. `worker.js` routes `/api/*` requests to the existing API handlers, while Workers Static Assets serves the website files. `.assetsignore` prevents Worker source, migrations, and repository configuration from being published as public assets.
+
+Connect the repository under the Worker’s **Settings → Builds** and use:
 
 - **Build command:** leave empty
-- **Build output directory:** `.`
+- **Deploy command:** `npm run deploy`
+- **Root directory:** `.`
 - **Production branch:** `main`
-- **D1 binding:** `DB` bound to `brightground` (also configured in `wrangler.toml`)
-- **Secrets:** `RATE_LIMIT_SECRET` and `SETUP_TOKEN`
 
-Generate separate random secrets, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, and add them under **Workers & Pages → brightground → Settings → Variables and Secrets** for the Production environment. Use a separate D1 database and secrets for Preview deployments; never connect preview builds to production reports. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. The D1 database UUID in `wrangler.toml` is configuration, not a secret.
+Workers Builds can provide its own deployment token. Do not define a custom `CLOUDFLARE_API_TOKEN` build variable unless you intentionally want to override the token selected in the Worker’s Builds settings.
 
-Alternatively, deploy the Pages Functions and static files from the command line:
+Bind D1 as `DB` to the `brightground` database and configure `RATE_LIMIT_SECRET` and `SETUP_TOKEN` as encrypted Worker secrets. Generate separate random values, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, then set them using `npx wrangler secret put RATE_LIMIT_SECRET` and `npx wrangler secret put SETUP_TOKEN`. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. The D1 database UUID in `wrangler.toml` is configuration, not a secret.
 
-```sh
-npx wrangler@4 pages project create brightground --production-branch main
-npx wrangler@4 pages secret put RATE_LIMIT_SECRET --project-name brightground
-npx wrangler@4 pages secret put SETUP_TOKEN --project-name brightground
-npx wrangler@4 pages deploy . --project-name brightground --branch main
-```
-
-The `secret put` commands prompt for values. The configured Git connection deploys the production branch on pushes and merges. Configure Cloudflare's edge rate limiting/WAF as an additional protection for `/api/auth/*` and `/api/reports`; application limits are not a substitute for edge abuse controls. Enable D1 backups/time travel and define who is responsible for report retention and deletion before collecting real community submissions.
+Use a separate D1 database and secrets for any preview Worker; never connect previews to production reports. Configure Cloudflare's edge rate limiting/WAF as an additional protection for `/api/auth/*` and `/api/reports`; application limits are not a substitute for edge abuse controls. Enable D1 backups/time travel and define who is responsible for report retention and deletion before collecting real community submissions.
 
 ## Create the first administrator
 
-After the first production deployment, open `https://<your-pages-domain>/officers.html`. The first-time setup screen accepts the `SETUP_TOKEN` secret and creates the first administrator account. Use a unique password of at least 12 characters. The setup endpoint works only while the officer table is empty, so an already-created account cannot be recreated through it.
+After the first production deployment, open `https://<your-worker-domain>/officers.html`. The first-time setup screen accepts the `SETUP_TOKEN` secret and creates the first administrator account. Use a unique password of at least 12 characters. The setup endpoint works only while the officer table is empty, so an already-created account cannot be recreated through it.
 
-Immediately remove `SETUP_TOKEN` from the production Pages secrets after provisioning the initial administrator. The dashboard's **Officer access** panel lets administrators create additional officer or administrator accounts; share credentials through a secure channel. Create a second administrator for account continuity before relying on the portal. There is no public officer sign-up.
+Immediately remove `SETUP_TOKEN` from the production Worker secrets after provisioning the initial administrator. The dashboard's **Officer access** panel lets administrators create additional officer or administrator accounts; share credentials through a secure channel. Create a second administrator for account continuity before relying on the portal. There is no public officer sign-up.
 
 ## Local development and tests
 
@@ -58,11 +52,12 @@ RATE_LIMIT_SECRET=use-a-random-local-secret
 SETUP_TOKEN=use-a-different-one-time-local-secret
 ```
 
-Then install the local D1 schema and run Pages locally:
+Then install the local D1 schema and run the Worker locally:
 
 ```sh
-npx wrangler@4 d1 migrations apply brightground --local
-npx wrangler@4 pages dev . --port 8788
+npm install
+npm run db:migrate:local
+npm run dev -- --port 8788
 ```
 
 Open `http://localhost:8788` and use the local setup token to create the first local administrator. Local D1 state is separate from production. If port 8788 is already in use, select another port.
@@ -71,7 +66,7 @@ Open `http://localhost:8788` and use the local setup token to create the first l
 
 1. Add surveyed park geometry and verified lighting zones only after confirming the location and their status.
 2. Verify the privacy notice and obtain community approval for storing resident-provided location and notes. Define retention and deletion procedures.
-3. Configure and test D1 backups, Cloudflare Pages production secrets, a separate Preview database, and Cloudflare edge abuse/rate controls.
+3. Configure and test D1 backups, Worker production secrets, a separate Preview database, and Cloudflare edge abuse/rate controls.
 4. Provision officer accounts securely and test reporting, login, logout, status changes, and sign-in denial before sharing the public URL.
 5. Connect verified telemetry only after hardware is installed and the feed has been secured. Don't publish untrusted device payloads as live safety information.
 

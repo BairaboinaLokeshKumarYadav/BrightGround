@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a24">
+    <meta name="description" content="A community lighting status and reporting hub for safer evenings at the neighborhood playground.">
+    <title>Darkness After Sunset | Community Lighting</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/redesign.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/><path d="m16 3 .6 1.4L18 5l-1.4.6L16 7l-.6-1.4L14 5l1.4-.6L16 3Z"/></symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/></symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6zM18 12h.01"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6.7 6.7l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M14 3.13a4 4 0 0 1 0 7.75"/><circle cx="10" cy="7" r="4"/></symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+      <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-3 8h7L9 22l2-9H5l8-11Z"/></symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 10-14V4h-2Z"/><path d="M3 21c3-5 7-8 13-11"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6.5L20 12M4 12l2.5 5.5A7 7 0 0 0 18.4 15"/></symbol>
+    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Darkness After Sunset home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand"><use href="#icon-sparkle"/></svg></span>
+        <span>After<span class="brand-accent">sunset</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav"><svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#icon-close"/></svg><span class="sr-only">Menu</span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#map-section">Park status</a>
+        <a href="#report-section">Report a light</a>
+        <a href="#tracker-section">Repair tracker</a>
+        <a href="#solar-section">Solar pilot</a>
+        <a href="./officers.html">Officer portal <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+      </nav>
+      <a class="header-cta" href="./officers.html">Officer portal <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> A community-powered lighting desk</p>
+          <h1>Keep the park<br><span>in the picture.</span></h1>
+          <p class="hero-intro">A shared view of evening lighting, reported dark spots, and repair progress—so neighbors can coordinate and make the case for safer public spaces.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#map-section">Check park status <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-down"/></svg></a>
+            <a class="text-link" href="#about-section">How it works <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+          </div>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><span>Community information only. Status may be delayed; use your judgment before visiting.</span></div>
+        </div>
+        <div class="hero-art is-lit" aria-label="Interactive illustration of a lit park path beneath the evening sky" role="group">
+          <div class="art-glow" aria-hidden="true"></div>
+          <div class="moon"></div>
+          <div class="sky-star star-one"></div><div class="sky-star star-two"></div><div class="sky-star star-three"></div>
+          <div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="path-light light-one"></div><div class="path-light light-two"></div>
+          <div class="lamp lamp-one"><i></i><b></b></div><div class="lamp lamp-two"><i></i><b></b></div>
+          <div class="art-note"><span>THE EVENING IS YOURS</span><strong>Make room<br>for outside.</strong><i><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-users"/></svg> Community-powered</i></div>
+          <button id="scene-toggle" class="scene-toggle" type="button" aria-pressed="true" aria-label="Turn park lights off">
+            <span class="scene-toggle-icon"><svg class="icon scene-sun" aria-hidden="true"><use href="#icon-sun"/></svg><svg class="icon scene-moon" aria-hidden="true"><use href="#icon-moon"/></svg></span>
+            <span class="scene-toggle-copy"><small>EXPLORE THE SCENE</small><strong id="scene-toggle-label">Park lights on</strong></span>
+            <span class="scene-toggle-switch" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="art-caption"><span class="caption-pip"></span> A brighter evening starts together</div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="Current park lighting summary">
+        <div class="status-time"><span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#icon-clock"/></svg></span><div><span class="stat-label">Local time</span><strong id="local-time">--:--</strong></div></div>
+        <div class="status-evening"><span class="status-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sun"/></svg></span><div><span class="stat-label">Evening check</span><strong id="evening-message">Loading park status…</strong></div></div>
+        <div class="status-count"><span class="stat-label">Verified zones lit</span><strong><span id="lit-count">—</span><small> / <span id="zone-count">—</span></small></strong></div>
+        <a class="status-link" href="#map-section">View map <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+      </section>
+
+      <section id="map-section" class="section map-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / Park status</p><h2>A clearer view<br>starts with real data.</h2></div>
+          <p class="section-description">Verified park boundaries and lighting zones will appear here when surveyed data is connected. Reports are stored in Cloudflare D1; no unverified locations or light states are shown.</p>
+        </div>
+        <div class="map-layout">
+          <div class="map-frame">
+            <div id="park-map" class="park-map" hidden aria-label="Map of playground light and zone status"></div>
+            <div id="map-fallback" class="map-fallback map-not-configured">
+              <span class="fallback-symbol" aria-hidden="true"><svg class="icon"><use href="#icon-map-pin"/></svg></span>
+              <span class="map-empty-kicker">VERIFIED PARK DATA</span>
+              <strong>Map coming soon</strong>
+              <span>No surveyed park location or lighting zones have been added yet. You can still add an approximate location to a report.</span>
+              <a class="button button-dark map-empty-action" href="#report-section">Report a lighting issue <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+          <aside class="zone-panel">
+            <div class="panel-top"><div><p class="eyebrow">VERIFIED LOCATIONS</p><h3>Lighting zones</h3></div><span class="zone-pending-badge">Not configured</span></div>
+            <p class="panel-helper">Lighting status will display only after park locations and conditions are verified.</p>
+            <ul id="zone-list" class="zone-list" aria-live="polite"></ul>
+            <a class="button button-dark button-wide" href="#report-section">Report a dark spot <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="report-section" class="section report-section">
+        <div class="report-intro">
+          <p class="eyebrow">02 / Report a problem</p>
+          <h2>Make a dark<br>spot visible.</h2>
+          <p>Share what needs attention. Reports are stored securely for officers to review. No name, phone number, or account is collected.</p>
+          <div class="privacy-note"><span aria-hidden="true"><svg class="icon"><use href="#icon-shield-check"/></svg></span><span><strong>Privacy first.</strong> Please don't include personal or identifying details in your note.</span></div>
+        </div>
+        <form id="report-form" class="report-form">
+          <div class="form-heading"><span class="form-step">01</span><div><h3>Log a lighting issue</h3><p>Takes about 30 seconds</p></div></div>
+          <label for="issue-type">What did you notice?</label>
+          <select id="issue-type" name="type" required>
+            <option value="">Choose an issue</option>
+            <option>Broken streetlight</option>
+            <option>No floodlight</option>
+            <option>Flickering light</option>
+            <option>Unsafe dark corner</option>
+            <option>Other lighting issue</option>
+          </select>
+          <label for="issue-note">Add a note <span class="optional">(optional)</span></label>
+          <textarea id="issue-note" name="note" rows="3" maxlength="240" placeholder="For example: light near the east gate is out"></textarea>
+          <div class="location-row">
+            <div><label for="issue-location">Location</label><p id="location-help" class="field-help">Optional. Add your approximate location if you choose.</p></div>
+            <button id="use-location" class="button button-outline button-small" type="button">Use my location</button>
+          </div>
+          <input id="issue-location" name="location" type="text" placeholder="No location selected" readonly>
+          <input id="issue-lat" name="latitude" type="hidden">
+          <input id="issue-lng" name="longitude" type="hidden">
+          <label class="sr-only" aria-hidden="true" for="report-website">Leave this field empty</label>
+          <input id="report-website" class="honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button button-dark button-wide submit-button" type="submit">Save report <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></button>
+          <p id="report-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          <p class="form-footnote">Reports are stored in the park's D1 database for authorized officers. Avoid identifying yourself in notes. This site is not an emergency service.</p>
+        </form>
+      </section>
+
+      <section id="tracker-section" class="section tracker-section">
+        <div class="section-heading tracker-heading">
+          <div><p class="eyebrow">03 / Public repair tracker</p><h2>From report to<br>repair, in the open.</h2></div>
+          <div class="tracker-tools"><button id="export-csv" class="button button-outline" type="button"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-download"/></svg> Export CSV</button><button id="print-tickets" class="button button-outline" type="button"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-printer"/></svg> Print / PDF</button></div>
+        </div>
+        <div class="tracker-summary"><span><i class="legend-dot dark"></i><strong id="open-count">0</strong> open</span><span><i class="legend-dot lit"></i><strong id="fixed-count">0</strong> fixed</span><span class="tracker-disclaimer">Exact locations and private notes are only available to officers.</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Report</th><th scope="col">Zone</th><th scope="col">Reported</th><th scope="col">Status</th></tr></thead>
+            <tbody id="ticket-list"><tr><td colspan="4" class="empty-state">Loading reports…</td></tr></tbody>
+          </table>
+        </div>
+        <p id="ticket-message" class="ticket-message" role="status"></p>
+      </section>
+
+      <section id="community-section" class="section community-section">
+        <div class="community-copy"><p class="eyebrow">04 / Evening community</p><h2>Better together,<br>after sunset.</h2><p>Coordinate a walk or game with neighbors. Group activity helps people feel connected—but it is not a substitute for adequate lighting or an official safety assessment.</p></div>
+        <div class="community-side">
+          <div class="time-card">
+            <span class="time-card-label">A practical place to start</span>
+            <div class="community-step"><span>01</span><div><strong>Notice a lighting issue</strong><p>Share what needs attention and where.</p></div></div>
+            <div class="community-step"><span>02</span><div><strong>Follow its progress</strong><p>See public status updates as they are recorded.</p></div></div>
+            <div class="community-step"><span>03</span><div><strong>Build the case for repairs</strong><p>Use verified reports to support local action.</p></div></div>
+          </div>
+          <div class="contact-card"><span class="time-card-label">Need urgent help?</span><p class="emergency-copy">This reporting site is not an emergency service. For an immediate emergency in India, call 112.</p><a href="tel:112"><span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-phone"/></svg></span><span><strong>India emergency response</strong><small>For immediate emergencies</small></span><b>112 <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></b></a><p>For non-emergency lighting repairs, use the report form and contact your local authority through its verified channels.</p></div>
+        </div>
+      </section>
+
+      <section id="solar-section" class="section solar-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">05 / Solar readiness</p><h2>Better decisions<br>start with real readings.</h2></div>
+          <p class="section-description">No solar devices or telemetry feeds are connected. This page will show readings only after verified hardware is installed and its data source is configured.</p>
+        </div>
+        <div class="solar-readiness">
+          <div class="solar-readiness-head">
+            <span class="solar-readiness-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sun"/></svg></span>
+            <div><span class="solar-live-status"><i></i> NO LIVE FEED</span><h3>Solar monitoring is not connected</h3><p>There are no installed-device readings to display yet.</p></div>
+          </div>
+          <div class="solar-readiness-grid">
+            <article><span>01</span><h4>Verify the site</h4><p>Survey locations and confirm what lighting is installed.</p></article>
+            <article><span>02</span><h4>Connect trusted devices</h4><p>Choose a reliable, secured telemetry source when hardware is ready.</p></article>
+            <article><span>03</span><h4>Publish measured results</h4><p>Show only readings captured from the verified system.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-section" class="section impact-section">
+        <div class="impact-top"><div><p class="eyebrow">06 / Why it matters</p><h2>A small light can<br>open up a whole evening.</h2></div><p>Reliable, evenly distributed lighting can help make public spaces more usable and welcoming. This community tool makes local observations easier to share while physical repairs are pursued.</p></div>
+        <div class="sdg-grid">
+          <article class="sdg-card"><span class="sdg-number">03</span><span class="sdg-icon" aria-hidden="true"><svg class="icon"><use href="#icon-activity"/></svg></span><p class="eyebrow">Good health</p><h3>More time to move</h3><p>Support evening exercise and outdoor play.</p></article>
+          <article class="sdg-card"><span class="sdg-number">05</span><span class="sdg-icon" aria-hidden="true"><svg class="icon"><use href="#icon-users"/></svg></span><p class="eyebrow">Gender equality</p><h3>Inclusive public space</h3><p>Bring residents' needs into lighting decisions.</p></article>
+          <article class="sdg-card"><span class="sdg-number">07</span><span class="sdg-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sun"/></svg></span><p class="eyebrow">Clean energy</p><h3>Explore solar options</h3><p>Make an off-grid lighting concept easier to discuss.</p></article>
+          <article class="sdg-card"><span class="sdg-number">11</span><span class="sdg-icon" aria-hidden="true"><svg class="icon"><use href="#icon-leaf"/></svg></span><p class="eyebrow">Sustainable places</p><h3>Care for shared spaces</h3><p>Track issues and community adoption transparently.</p></article>
+        </div>
+        <div class="milestone-row"><span class="milestone-label">Community milestones</span><span><i class="milestone-dot"></i>Map the dark spots</span><span><i class="milestone-dot"></i>Share evidence</span><span><i class="milestone-dot"></i>Validate a pilot</span><span><i class="milestone-dot"></i>Measure the impact</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand"><use href="#icon-sparkle"/></svg></span><span>After<span class="brand-accent">sunset</span></span></a><p>Community visibility for brighter, more inclusive evenings.</p><a class="footer-officer-link" href="./officers.html">Officer portal <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -14,7 +14,9 @@ function asPublicReport(row) {
     id: row.id,
     type: row.issue_type,
     status: row.status,
-    createdAt: row.created_at
+    createdAt: row.created_at,
+    latitude: row.latitude,
+    longitude: row.longitude
   };
 }
 
@@ -23,7 +25,10 @@ export async function onRequestGet({ request, env }) {
   if (unavailable) return unavailable;
   try {
     const { results } = await env.DB.prepare(
-      "SELECT id, issue_type, status, created_at FROM reports ORDER BY created_at DESC LIMIT 100"
+      `SELECT id, issue_type, status, created_at,
+        CASE WHEN location_public = 1 THEN latitude ELSE NULL END AS latitude,
+        CASE WHEN location_public = 1 THEN longitude ELSE NULL END AS longitude
+       FROM reports ORDER BY created_at DESC LIMIT 100`
     ).all();
     return json({ reports: results.map(asPublicReport) });
   } catch (error) {
@@ -57,6 +62,10 @@ export async function onRequestPost({ request, env }) {
       latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)) {
     return errorResponse("Location coordinates are invalid.");
   }
+  if (hasLatitude && body.publicLocationConsent !== true) {
+    return errorResponse("Confirm that the exact location can be shown publicly on the map.");
+  }
+  const locationPublic = hasLatitude ? 1 : 0;
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
@@ -84,9 +93,9 @@ export async function onRequestPost({ request, env }) {
     }
     await env.DB.batch([
       env.DB.prepare(`
-        INSERT INTO reports (id, issue_type, note, latitude, longitude, status, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, 'Reported', ?, ?)
-      `).bind(id, body.type, body.note.trim(), latitude, longitude, now, now),
+        INSERT INTO reports (id, issue_type, note, latitude, longitude, location_public, status, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, 'Reported', ?, ?)
+      `).bind(id, body.type, body.note.trim(), latitude, longitude, locationPublic, now, now),
       env.DB.prepare(`
         INSERT INTO report_events (id, report_id, event_type, new_status, created_at)
         VALUES (?, ?, 'reported', 'Reported', ?)

@@ -1,4 +1,4 @@
-const CACHE_NAME = "after-sunset-v7";
+const CACHE_NAME = "after-sunset-v10";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const APP_FILES = [
   "./js/config.js",
   "./js/api.js",
   "./js/report.js",
+  "./js/map.js",
   "./js/landing.js",
   "./js/app.js",
   "./js/officers.js",

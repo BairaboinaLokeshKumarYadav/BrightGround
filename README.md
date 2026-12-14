@@ -1,12 +1,14 @@
 # After Sunset
 
-A mobile-first community lighting site built as a Cloudflare Worker with Static Assets and D1. Residents can submit an issue without an account. Officers sign in at `/officers.html` to review private report details, update progress, and see an audit trail. The public tracker deliberately hides exact coordinates and resident notes.
+A mobile-first community lighting site built as a Cloudflare Worker with Static Assets and D1. Residents can submit an issue without an account. Officers sign in at `/officers.html` to review private report details, update progress, and see an audit trail. Exact report locations appear as public map pins only when the reporter explicitly consents; resident notes remain private to signed-in officers.
 
-The site does not include seeded reports, guessed park coordinates, lighting states, or simulated hardware readings. The map and verified lighting zones remain unconfigured until surveyed data is supplied. Solar monitoring is explicitly marked as disconnected until real hardware and a trusted feed are available. Resident-submitted reports are persisted in D1.
+The map centers only on consented report locations; it does not include seeded reports, guessed park coordinates, verified lighting zones, or simulated hardware readings. Historical coordinates submitted before public-location consent was added remain private. Solar monitoring is explicitly marked as disconnected until real hardware and a trusted feed are available. Resident-submitted reports are persisted in D1.
 
 ## What is stored
 
-D1 stores each report's issue type, optional note, optional coordinates, status, timestamps, and status-change events. It does not collect names, phone numbers, or accounts from residents. Report text and precise locations are private to signed-in officers; the public reports endpoint only returns issue type, status, timestamp, and report ID. The public API permits up to 100 recent reports; the officer dashboard fetches the complete report history in pages.
+D1 stores each report's issue type, optional note, optional coordinates, whether its location was explicitly approved for public display, status, timestamps, and status-change events. It does not collect names, phone numbers, or accounts from residents. The public reports endpoint returns issue type, status, timestamp, and report ID; coordinates are included only for reports with explicit public-location consent. Notes are never returned publicly. Historical coordinates default to private when the consent column is added. The public API permits up to 100 recent reports; the officer dashboard fetches the complete report history in pages.
+
+The public report map uses Leaflet and OpenStreetMap tiles. Exact pins are shown only after a reporter checks the public-location confirmation; reporters should use public park locations, not private addresses. Map tiles require an internet connection and are subject to OpenStreetMap availability and tile usage policy.
 
 Officer passwords are salted and hashed with PBKDF2-SHA-256 using 100,000 iterations, within Cloudflare Workers' Web Crypto iteration limit. Sessions use random opaque tokens whose hashes are stored in D1, with an eight-hour `HttpOnly`, `Secure`, `SameSite=Strict` cookie. Login attempts are limited per username/network, and resident submissions are limited to 20 per network per hour. The limiter stores a keyed HMAC of the Cloudflare client address rather than the address itself; expired limiter rows are periodically cleaned up. Set a strong private `RATE_LIMIT_SECRET`. Administrators can disable accounts to immediately revoke their active sessions, but password recovery is not built in; provision a new account if a password is lost.
 
@@ -64,8 +66,8 @@ Open `http://localhost:8788` and use the local setup token to create the first l
 
 ## Before going live
 
-1. Add surveyed park geometry and verified lighting zones only after confirming the location and their status.
-2. Verify the privacy notice and obtain community approval for storing resident-provided location and notes. Define retention and deletion procedures.
+1. Add surveyed park geometry and verified lighting zones only after confirming the location and their status; do not treat resident report pins as verified infrastructure.
+2. Verify the privacy notice and obtain community approval for publicly displaying consented report locations and storing resident-provided notes. Define retention and deletion procedures.
 3. Configure and test D1 backups, Worker production secrets, a separate Preview database, and Cloudflare edge abuse/rate controls.
 4. Provision officer accounts securely and test reporting, login, logout, status changes, and sign-in denial before sharing the public URL.
 5. Connect verified telemetry only after hardware is installed and the feed has been secured. Don't publish untrusted device payloads as live safety information.

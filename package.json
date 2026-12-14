@@ -1,0 +1,13 @@
+{
+  "name": "brightground",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply brightground --local",
+    "db:migrate:remote": "wrangler d1 migrations apply brightground --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

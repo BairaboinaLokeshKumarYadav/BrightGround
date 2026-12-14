@@ -1,0 +1,14 @@
+/.git/
+/.github/
+/.wrangler/
+/functions/
+/migrations/
+/node_modules/
+/worker.js
+/wrangler.toml
+/.assetsignore
+/.gitignore
+/README.md
+/LICENSE
+/package.json
+/package-lock.json

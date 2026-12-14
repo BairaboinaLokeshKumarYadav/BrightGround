@@ -12,10 +12,10 @@ Officer passwords are salted and hashed with PBKDF2-SHA-256. Sessions use random
 
 ## Apply the D1 schema
 
-The `DB` binding in `wrangler.toml` points to the production database `after-sunset-db`. Confirm that this database exists in the same Cloudflare account as the Pages project before applying remote migrations:
+The `DB` binding in `wrangler.toml` points to the production database `brightground`. Confirm that this database exists in the same Cloudflare account as the Pages project before applying remote migrations:
 
 ```sh
-npx wrangler@4 d1 migrations apply after-sunset-db --remote
+npx wrangler@4 d1 migrations apply brightground --remote
 ```
 
 The migration creates reports, report status history, officer accounts, sessions, and short-lived rate-limit tables.
@@ -27,18 +27,18 @@ This repository is intended to deploy from the existing Git-connected Cloudflare
 - **Build command:** leave empty
 - **Build output directory:** `.`
 - **Production branch:** `main`
-- **D1 binding:** `DB` bound to `after-sunset-db` (also configured in `wrangler.toml`)
+- **D1 binding:** `DB` bound to `brightground` (also configured in `wrangler.toml`)
 - **Secrets:** `RATE_LIMIT_SECRET` and `SETUP_TOKEN`
 
-Generate separate random secrets, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, and add them under **Workers & Pages → after-sunset → Settings → Variables and Secrets** for the Production environment. Use a separate D1 database and secrets for Preview deployments; never connect preview builds to production reports. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. The D1 database UUID in `wrangler.toml` is configuration, not a secret.
+Generate separate random secrets, for example with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, and add them under **Workers & Pages → brightground → Settings → Variables and Secrets** for the Production environment. Use a separate D1 database and secrets for Preview deployments; never connect preview builds to production reports. Keep secret values out of the repository, issue tracker, screenshots, and client-side files. The D1 database UUID in `wrangler.toml` is configuration, not a secret.
 
 Alternatively, deploy the Pages Functions and static files from the command line:
 
 ```sh
-npx wrangler@4 pages project create after-sunset --production-branch main
-npx wrangler@4 pages secret put RATE_LIMIT_SECRET --project-name after-sunset
-npx wrangler@4 pages secret put SETUP_TOKEN --project-name after-sunset
-npx wrangler@4 pages deploy . --project-name after-sunset --branch main
+npx wrangler@4 pages project create brightground --production-branch main
+npx wrangler@4 pages secret put RATE_LIMIT_SECRET --project-name brightground
+npx wrangler@4 pages secret put SETUP_TOKEN --project-name brightground
+npx wrangler@4 pages deploy . --project-name brightground --branch main
 ```
 
 The `secret put` commands prompt for values. The configured Git connection deploys the production branch on pushes and merges. Configure Cloudflare's edge rate limiting/WAF as an additional protection for `/api/auth/*` and `/api/reports`; application limits are not a substitute for edge abuse controls. Enable D1 backups/time travel and define who is responsible for report retention and deletion before collecting real community submissions.
@@ -61,7 +61,7 @@ SETUP_TOKEN=use-a-different-one-time-local-secret
 Then install the local D1 schema and run Pages locally:
 
 ```sh
-npx wrangler@4 d1 migrations apply after-sunset-db --local
+npx wrangler@4 d1 migrations apply brightground --local
 npx wrangler@4 pages dev . --port 8788
 ```
 

@@ -2,16 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#191b34">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a24">
     <meta name="description" content="A community lighting status and reporting hub for safer evenings at the neighborhood playground.">
     <title>Darkness After Sunset | Community Lighting</title>
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="./manifest.json">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/redesign.css">
-    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script type="module" src="./js/app.js"></script>
   </head>
   <body>
@@ -43,13 +41,15 @@
         <span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand"><use href="#icon-sparkle"/></svg></span>
         <span>After<span class="brand-accent">sunset</span></span>
       </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav"><svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#icon-close"/></svg><span class="sr-only">Menu</span></button>
       <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="#map-section" aria-label="Park status"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg><span>Park</span></a>
-        <a href="#report-section" aria-label="Report a light"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg><span>Report</span></a>
-        <a href="#tracker-section" aria-label="Repair tracker"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg><span>Repair</span></a>
-        <a href="#solar-section" aria-label="Solar pilot"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><span>Solar</span></a>
+        <a href="#map-section">Park status</a>
+        <a href="#report-section">Report a light</a>
+        <a href="#tracker-section">Repair tracker</a>
+        <a href="#solar-section">Solar pilot</a>
+        <a href="./officers.html">Officer portal <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
       </nav>
-      <a class="header-cta" href="./officers.html"><svg class="icon" aria-hidden="true"><use href="#icon-shield-check"/></svg><span>Officer portal</span><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+      <a class="header-cta" href="./officers.html">Officer portal <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
     </header>
 
     <main id="main">
@@ -65,7 +65,6 @@
           <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><span>Community information only. Status may be delayed; use your judgment before visiting.</span></div>
         </div>
         <div class="hero-art is-lit" aria-label="Interactive illustration of a lit park path beneath the evening sky" role="group">
-          <img class="hero-photo" src="https://images.unsplash.com/photo-1777320520716-cc43fe496c9a?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="" aria-hidden="true" fetchpriority="high">
           <div class="art-glow" aria-hidden="true"></div>
           <div class="moon"></div>
           <div class="sky-star star-one"></div><div class="sky-star star-two"></div><div class="sky-star star-three"></div>
@@ -78,7 +77,7 @@
             <span class="scene-toggle-copy"><small>EXPLORE THE SCENE</small><strong id="scene-toggle-label">Park lights on</strong></span>
             <span class="scene-toggle-switch" aria-hidden="true"><i></i></span>
           </button>
-          <div class="art-caption"><span class="caption-pip"></span> A brighter evening starts together <a class="photo-credit" href="https://unsplash.com/photos/park-with-walking-paths-and-trees-at-sunset-4LMKXXM314o" target="_blank" rel="noopener noreferrer">Photo by Li Yuanhe / Unsplash</a></div>
+          <div class="art-caption"><span class="caption-pip"></span> A brighter evening starts together</div>
         </div>
       </section>
 
@@ -92,23 +91,22 @@
       <section id="map-section" class="section map-section">
         <div class="section-heading">
           <div><p class="eyebrow">01 / Park status</p><h2>A clearer view<br>starts with real data.</h2></div>
-          <p class="section-description">Consented reports appear as exact public map pins. Park boundaries and verified lighting zones will remain unconfigured until surveyed data is supplied.</p>
+          <p class="section-description">Verified park boundaries and lighting zones will appear here when surveyed data is connected. Reports are stored in Cloudflare D1; no unverified locations or light states are shown.</p>
         </div>
         <div class="map-layout">
           <div class="map-frame">
-            <div id="park-map" class="park-map" hidden aria-label="Interactive map showing exact public report locations"></div>
+            <div id="park-map" class="park-map" hidden aria-label="Map of playground light and zone status"></div>
             <div id="map-fallback" class="map-fallback map-not-configured">
               <span class="fallback-symbol" aria-hidden="true"><svg class="icon"><use href="#icon-map-pin"/></svg></span>
-              <span class="map-empty-kicker">COMMUNITY REPORT MAP</span>
-              <strong id="map-fallback-title">No public location pins yet</strong>
-              <span id="map-fallback-copy" class="map-fallback-copy">The map will focus on locations that reporters explicitly choose to share.</span>
+              <span class="map-empty-kicker">VERIFIED PARK DATA</span>
+              <strong>Map coming soon</strong>
+              <span>No surveyed park location or lighting zones have been added yet. You can still add an approximate location to a report.</span>
               <a class="button button-dark map-empty-action" href="#report-section">Report a lighting issue <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
-            <p id="map-message" class="map-message" role="status" aria-live="polite" hidden></p>
           </div>
           <aside class="zone-panel">
-            <div class="panel-top"><div><p class="eyebrow">SURVEYED INFRASTRUCTURE</p><h3>Lighting zones</h3></div><span class="zone-pending-badge">Not configured</span></div>
-            <p class="panel-helper">Report pins are separate from surveyed lighting zones. Zone status will appear only after locations and conditions are verified.</p>
+            <div class="panel-top"><div><p class="eyebrow">VERIFIED LOCATIONS</p><h3>Lighting zones</h3></div><span class="zone-pending-badge">Not configured</span></div>
+            <p class="panel-helper">Lighting status will display only after park locations and conditions are verified.</p>
             <ul id="zone-list" class="zone-list" aria-live="polite"></ul>
             <a class="button button-dark button-wide" href="#report-section">Report a dark spot <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
           </aside>
@@ -120,7 +118,7 @@
           <p class="eyebrow">02 / Report a problem</p>
           <h2>Make a dark<br>spot visible.</h2>
           <p>Share what needs attention. Reports are stored securely for officers to review. No name, phone number, or account is collected.</p>
-          <div class="privacy-note"><span aria-hidden="true"><svg class="icon"><use href="#icon-shield-check"/></svg></span><span><strong>Privacy first.</strong> Notes stay private to officers. Any location you choose to share is public; don't include a home or private address.</span></div>
+          <div class="privacy-note"><span aria-hidden="true"><svg class="icon"><use href="#icon-shield-check"/></svg></span><span><strong>Privacy first.</strong> Please don't include personal or identifying details in your note.</span></div>
         </div>
         <form id="report-form" class="report-form">
           <div class="form-heading"><span class="form-step">01</span><div><h3>Log a lighting issue</h3><p>Takes about 30 seconds</p></div></div>
@@ -136,21 +134,17 @@
           <label for="issue-note">Add a note <span class="optional">(optional)</span></label>
           <textarea id="issue-note" name="note" rows="3" maxlength="240" placeholder="For example: light near the east gate is out"></textarea>
           <div class="location-row">
-            <div><label for="issue-location">Location</label><p id="location-help" class="field-help">Optional. A shared location appears as an exact public map pin.</p></div>
+            <div><label for="issue-location">Location</label><p id="location-help" class="field-help">Optional. Add your approximate location if you choose.</p></div>
             <button id="use-location" class="button button-outline button-small" type="button">Use my location</button>
           </div>
-          <input id="issue-location" name="location" type="text" placeholder="No location selected" readonly aria-describedby="location-help">
+          <input id="issue-location" name="location" type="text" placeholder="No location selected" readonly>
           <input id="issue-lat" name="latitude" type="hidden">
           <input id="issue-lng" name="longitude" type="hidden">
-          <div class="public-location-disclosure">
-            <p><strong>Exact pins are public.</strong> When you attach a location, its map marker and coordinates are visible to every visitor.</p>
-            <label for="public-location-consent"><input id="public-location-consent" name="publicLocationConsent" type="checkbox"> I understand this exact location will be public on the map.</label>
-          </div>
           <label class="sr-only" aria-hidden="true" for="report-website">Leave this field empty</label>
           <input id="report-website" class="honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="button button-dark button-wide submit-button" type="submit">Save report <svg class="icon icon-inline" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></button>
           <p id="report-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-          <p class="form-footnote">Reports are stored in the park's D1 database. Notes remain private to authorized officers; shared coordinates are public. This site is not an emergency service.</p>
+          <p class="form-footnote">Reports are stored in the park's D1 database for authorized officers. Avoid identifying yourself in notes. This site is not an emergency service.</p>
         </form>
       </section>
 
@@ -159,10 +153,10 @@
           <div><p class="eyebrow">03 / Public repair tracker</p><h2>From report to<br>repair, in the open.</h2></div>
           <div class="tracker-tools"><button id="export-csv" class="button button-outline" type="button"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-download"/></svg> Export CSV</button><button id="print-tickets" class="button button-outline" type="button"><svg class="icon icon-inline" aria-hidden="true"><use href="#icon-printer"/></svg> Print / PDF</button></div>
         </div>
-        <div class="tracker-summary"><span><i class="legend-dot dark"></i><strong id="open-count">0</strong> open</span><span><i class="legend-dot lit"></i><strong id="fixed-count">0</strong> fixed</span><span class="tracker-disclaimer">Consented exact pins appear on the map; resident notes stay private.</span></div>
+        <div class="tracker-summary"><span><i class="legend-dot dark"></i><strong id="open-count">0</strong> open</span><span><i class="legend-dot lit"></i><strong id="fixed-count">0</strong> fixed</span><span class="tracker-disclaimer">Exact locations and private notes are only available to officers.</span></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Report</th><th scope="col">Public map pin</th><th scope="col">Reported</th><th scope="col">Status</th></tr></thead>
+            <thead><tr><th scope="col">Report</th><th scope="col">Zone</th><th scope="col">Reported</th><th scope="col">Status</th></tr></thead>
             <tbody id="ticket-list"><tr><td colspan="4" class="empty-state">Loading reports…</td></tr></tbody>
           </table>
         </div>

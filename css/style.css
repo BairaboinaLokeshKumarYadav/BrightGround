@@ -1,18 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
-  --brand: #6558d9;
-  --brand-deep: #191b34;
-  --ink: #1d2032;
-  --muted: #656b80;
-  --green: var(--brand);
-  --green-dark: var(--brand-deep);
-  --mint: #eceaff;
-  --cream: #f7f7fc;
-  --line: #e4e5f1;
-  --amber: #ffbf69;
-  --red: #cf4f72;
+  --ink: #1d312c;
+  --muted: #6a7972;
+  --green: #245c49;
+  --green-dark: #102a24;
+  --mint: #dceee2;
+  --cream: #f7f6f0;
+  --line: #e5e9e1;
+  --amber: #d9a64a;
+  --red: #cd6458;
   --white: #fff;
   font-family: "DM Sans", sans-serif;
   scroll-behavior: smooth;
@@ -92,9 +90,9 @@ h1, h2, h3 { font-family: Manrope, sans-serif; }
 .section-description { max-width: 420px; margin: 0 0 .25rem; color: var(--muted); font-size: .88rem; line-height: 1.75; }
 .map-section { background: var(--cream); }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr); min-height: 405px; background: white; border: 1px solid var(--line); }
-.map-frame { position: relative; min-height: 405px; background: #eeedfa; }
-.park-map { width: 100%; height: 405px; background: #eeedfa; }
-.map-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 2rem; background: #f3f2fb; text-align: center; }
+.map-frame { position: relative; min-height: 405px; background: #e8eee6; }
+.park-map { width: 100%; height: 405px; background: #e8eee6; }
+.map-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 2rem; background: #edf2eb; text-align: center; }
 .map-fallback[hidden] { display: none; }
 .map-fallback span:last-child { max-width: 300px; color: var(--muted); font-size: .8rem; }
 .fallback-symbol { color: var(--green); font-size: 2rem; }
@@ -190,19 +188,17 @@ td:first-child { font-weight: 700; }
   .sdg-grid { grid-template-columns: 1fr 1fr; }.sdg-card { min-height: 165px; border-bottom: 1px solid #dfe5da; }.sdg-card:nth-child(2) { border-right: 0; }.sdg-card:nth-child(n+3) { border-bottom: 0; }
   .milestone-row { display: grid; grid-template-columns: 1fr 1fr; }.milestone-label { grid-column: 1 / -1; }.site-footer { flex-wrap: wrap; padding: 1.2rem 5%; }.site-footer p { order: 3; width: 100%; }
 }
-/* Midnight indigo — a cooler, luminous visual system. */
+/* Evening field notes — a warmer, more tactile visual system. */
 :root {
-  --brand: #6558d9;
-  --brand-deep: #191b34;
-  --ink: #1d2032;
-  --muted: #656b80;
-  --green: var(--brand);
-  --green-dark: var(--brand-deep);
-  --mint: #eceaff;
-  --cream: #f7f7fc;
-  --line: #e4e5f1;
-  --amber: #ffbf69;
-  --red: #cf4f72;
+  --ink: #172f28;
+  --muted: #64766d;
+  --green: #2e7153;
+  --green-dark: #0c2621;
+  --mint: #dff0dc;
+  --cream: #f5f4ec;
+  --line: #e2e8de;
+  --amber: #e3b24e;
+  --red: #d56757;
   --white: #fffefa;
   accent-color: var(--green);
 }
@@ -401,7 +397,7 @@ body { background: #fffefa; letter-spacing: -.012em; }
 }
 .map-frame, .park-map { min-height: 450px; height: 450px; }
 .map-frame { background: #e5ece2; }
-.park-map { background: linear-gradient(135deg, #e6e4f7, #f1f0fb); }
+.park-map { background: linear-gradient(135deg, #dce8d9, #eaf0e4); }
 .map-legend {
   left: 18px;
   bottom: 18px;
@@ -532,7 +528,7 @@ tbody tr:hover { background: #fbfcf8; }
 }
 .pole-card:hover { transform: translateY(-2px); border-color: #c9d9c6; box-shadow: 0 10px 26px #173a290b; }
 .pole-card h3 { font-size: .9rem; }
-.battery-track { height: 6px; overflow: hidden; border-radius: 99px; background: #eeedfa; }
+.battery-track { height: 6px; overflow: hidden; border-radius: 99px; background: #e8eee6; }
 .battery-fill { border-radius: inherit; background: linear-gradient(90deg, #73a978, #a5c779); }
 .online-state { border-radius: 99px; font-weight: 600; }
 
@@ -561,7 +557,7 @@ tbody tr:hover { background: #fbfcf8; }
   background: #091f1a;
 }
 .toast { border: 1px solid #ffffff1a; border-radius: 14px; }
-.map-fallback { background: #f3f2fb; }
+.map-fallback { background: #edf2eb; }
 
 @media (max-width: 900px) {
   .hero { min-height: 530px; padding-top: 65px; }
